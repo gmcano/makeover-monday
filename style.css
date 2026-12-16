@@ -101,11 +101,13 @@ h2 { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 600; le
 .timeline-card { grid-column: auto; }
 .timeline-chart { margin-top: 7px; }
 .timeline-grid { stroke: #e6e2d9; stroke-width: 1; }
-.timeline-line { fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.timeline-area { fill: var(--green-light); opacity: .8; }
-.timeline-point { fill: var(--card); stroke: var(--green); stroke-width: 2; }
+.timeline-bar { fill: #8eaa94; }
+.timeline-bar.is-peak { fill: var(--orange); }
+.timeline-year-marker { stroke: var(--orange); stroke-dasharray: 3 4; stroke-width: 1.25; }
+.timeline-axis-label { fill: #85867d; font: 9px var(--mono); }
 .timeline-date { fill: #85867d; font: 8px var(--mono); }
-.timeline-value { fill: #49584e; font: 8px var(--mono); }
+.timeline-year-label { fill: var(--orange); font: 8px var(--mono); letter-spacing: .5px; }
+.timeline-value { fill: #713e2e; font: 9px var(--mono); font-weight: 500; }
 .footer { display: flex; justify-content: space-between; gap: 12px; padding: 17px 0 21px; color: #84847a; font-size: 8px; letter-spacing: .3px; }
 .footer p { margin: 0; }
 .footer span { padding: 0 4px; color: var(--orange); }
@@ -131,7 +133,7 @@ h2 { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 600; le
   .category-card, .geo-card { min-height: 330px; }
   .story-card { min-height: 315px; }
   .timeline-card { grid-column: auto; min-height: 205px; }
-  .timeline-date { font-size: 7px; }
+  .timeline-date { font-size: 8px; }
   .footer { flex-direction: column; line-height: 1.7; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -2,7 +2,7 @@
   'use strict';
 
   var NS = 'http://www.w3.org/2000/svg';
-  var DATA_URL = 'New_Year_Resolutions.csv';
+  var DATA_URL = '../data/New_Year_Resolutions.csv';
   var categoriesHost = document.getElementById('category-chart');
   var regionHost = document.getElementById('region-chart');
   var timelineHost = document.getElementById('timeline-chart');
@@ -214,29 +214,50 @@
     var counts = countBy(data, function (row) { return row.dateKey; });
     var entries = Object.keys(counts).sort();
     if (!entries.length) return;
-    var width = 900, height = 145, left = 35, right = 18, top = 14, bottom = 34;
+    var width = 680, height = 220, left = 48, right = 12, top = 28, bottom = 38;
+    var plotWidth = width - left - right;
+    var plotHeight = height - top - bottom;
     var max = Math.max.apply(null, entries.map(function (key) { return counts[key]; }));
-    var x = function (index) { return left + index * (width - left - right) / Math.max(1, entries.length - 1); };
-    var y = function (key) { return top + (max - counts[key]) * (height - top - bottom) / Math.max(1, max); };
+    var tickStep = Math.max(1, Math.ceil(max / 4 / 100) * 100);
+    var axisMax = tickStep * 4;
+    var slotWidth = plotWidth / entries.length;
+    var x = function (index) { return left + slotWidth * (index + .5); };
+    var y = function (value) { return top + (axisMax - value) * plotHeight / axisMax; };
+    var peakIndex = entries.findIndex(function (key) { return counts[key] === max; });
+    var newYearIndex = entries.findIndex(function (key, index) {
+      return index > 0 && key.slice(0, 4) !== entries[index - 1].slice(0, 4);
+    });
     var chart = svg('svg', { viewBox: '0 0 ' + width + ' ' + height, role: 'img',
       'aria-label': 'Daily post volume: ' + entries.map(function (key) { return shortDate(key) + ', ' + counts[key]; }).join('; ') }, timelineHost);
-    [0, .5, 1].forEach(function (part) {
-      var gy = top + part * (height - top - bottom);
+    for (var tick = 0; tick <= 4; tick++) {
+      var value = tickStep * tick;
+      var gy = y(value);
       svg('line', { class: 'timeline-grid', x1: left, x2: width - right, y1: gy, y2: gy }, chart);
-    });
-    var points = entries.map(function (key, index) { return x(index) + ',' + y(key); }).join(' ');
-    var area = 'M' + x(0) + ',' + (height - bottom) + ' L' + points.replace(/ /g, ' L') + ' L' + x(entries.length - 1) + ',' + (height - bottom) + ' Z';
-    svg('path', { class: 'timeline-area', d: area }, chart);
-    svg('polyline', { class: 'timeline-line', points: points }, chart);
+      svg('text', { class: 'timeline-axis-label', x: left - 8, y: gy + 3, 'text-anchor': 'end' }, chart,
+        value >= 1000 ? (value / 1000).toFixed(value % 1000 === 0 ? 0 : 1) + 'k' : value.toLocaleString('en-US'));
+    }
+    if (newYearIndex > 0) {
+      var markerX = (x(newYearIndex - 1) + x(newYearIndex)) / 2;
+      svg('line', { class: 'timeline-year-marker', x1: markerX, x2: markerX, y1: top, y2: height - bottom }, chart);
+      svg('text', { class: 'timeline-year-label', x: markerX + 5, y: 13 }, chart, 'NEW YEAR');
+    }
     entries.forEach(function (key, index) {
-      var px = x(index), py = y(key);
-      var point = svg('circle', { class: 'timeline-point', cx: px, cy: py, r: 3 }, chart);
-      svg('title', {}, point, shortDate(key) + ': ' + counts[key].toLocaleString('en-US') + ' posts');
+      var barTop = y(counts[key]);
+      var bar = svg('rect', {
+        class: 'timeline-bar' + (index === peakIndex ? ' is-peak' : ''),
+        x: x(index) - Math.min(20, slotWidth * .62) / 2,
+        y: barTop,
+        width: Math.min(20, slotWidth * .62),
+        height: height - bottom - barTop,
+        rx: 2
+      }, chart);
+      svg('title', {}, bar, shortDate(key) + ': ' + counts[key].toLocaleString('en-US') + ' posts');
       if (index % 2 === 0 || index === entries.length - 1) {
-        svg('text', { class: 'timeline-date', x: px, y: height - 12, 'text-anchor': 'middle' }, chart, shortDate(key));
+        svg('text', { class: 'timeline-date', x: x(index), y: height - 12, 'text-anchor': 'middle' }, chart, shortDate(key));
       }
-      if (index === 0 || index === entries.length - 1 || counts[key] === max) {
-        svg('text', { class: 'timeline-value', x: px, y: Math.max(9, py - 8), 'text-anchor': 'middle' }, chart, counts[key].toLocaleString('en-US'));
+      if (index === peakIndex) {
+        svg('text', { class: 'timeline-value', x: x(index), y: Math.max(top - 3, barTop - 7), 'text-anchor': 'middle' }, chart,
+          counts[key].toLocaleString('en-US'));
       }
     });
   }
