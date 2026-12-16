@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>A year of big intentions | Makeover Monday W50</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <a class="brand" href="index.html" aria-label="Makeover Monday Week 50 home">
+        <span class="brand-mark" aria-hidden="true">MM</span>
+        <span>MAKEOVER<br>MONDAY</span>
+      </a>
+      <p class="edition">2026 <span>/</span> WEEK 50</p>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">A fresh start, in 140 characters</p>
+        <h1 id="page-title">A year of big<br><em>intentions.</em></h1>
+      </div>
+      <p class="lede">Thousands of people shared what they hoped to change as 2015 began. The biggest resolutions weren’t about getting ahead—they were about becoming a little more themselves.</p>
+    </section>
+
+    <section class="filters" aria-label="Dashboard filters">
+      <p>EXPLORE THE CONVERSATION</p>
+      <label>Region
+        <select id="region-filter" aria-label="Filter by region">
+          <option value="all">All regions</option>
+        </select>
+      </label>
+      <label>Gender
+        <select id="gender-filter" aria-label="Filter by gender">
+          <option value="all">All genders</option>
+        </select>
+      </label>
+      <button id="reset-filter" type="button">Reset filters</button>
+    </section>
+
+    <section class="stats" aria-label="Key figures">
+      <article class="stat">
+        <span class="stat-label">RESOLUTIONS SHARED</span>
+        <strong id="stat-total">—</strong>
+        <span class="stat-note">posts in this dataset</span>
+      </article>
+      <article class="stat stat-feature">
+        <span class="stat-label">TOP INTENTION</span>
+        <strong id="stat-category">—</strong>
+        <span class="stat-note" id="stat-category-note">—</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">BUSIEST DAY</span>
+        <strong id="stat-date">—</strong>
+        <span class="stat-note" id="stat-date-note">—</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">STATES &amp; DC</span>
+        <strong id="stat-states">—</strong>
+        <span class="stat-note">places represented</span>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="card category-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">01 / WHAT MATTERS</p>
+            <h2>Resolutions, ranked</h2>
+          </div>
+          <span class="unit">POSTS</span>
+        </div>
+        <p class="card-copy">Choose a category to see a resolution from the conversation.</p>
+        <div id="category-chart" class="chart category-chart" aria-label="Resolution categories ranked by number of posts"></div>
+        <p class="chart-hint">Select a bar to explore its stories <span aria-hidden="true">↗</span></p>
+      </article>
+
+      <article class="card story-card" aria-live="polite">
+        <div class="story-top">
+          <p class="eyebrow">A CLOSER LOOK</p>
+          <span class="story-index" id="story-index">02</span>
+        </div>
+        <p class="story-kicker" id="story-kicker">THE BIGGEST CATEGORY</p>
+        <h2 id="story-title">Finding your own way.</h2>
+        <p class="story-copy" id="story-copy">—</p>
+        <div class="story-rule"></div>
+        <p class="story-label">FROM THE CONVERSATION</p>
+        <blockquote id="story-quote">Loading a post…</blockquote>
+        <p class="story-source" id="story-source"></p>
+      </article>
+
+      <article class="card geo-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">02 / WHERE THEY ARE</p>
+            <h2>Across the country</h2>
+          </div>
+          <span class="unit">TOP STATES</span>
+        </div>
+        <div id="region-chart" class="chart region-chart" aria-label="Posts by US region"></div>
+        <div class="state-heading"><span>MOST ACTIVE STATES</span><span>POSTS</span></div>
+        <div id="state-list" class="state-list"></div>
+      </article>
+
+      <article class="card timeline-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">03 / WHEN IT HAPPENED</p>
+            <h2>The New Year rush</h2>
+          </div>
+          <span class="unit">POSTS PER DAY</span>
+        </div>
+        <p class="card-copy">A wave of resolutions builds toward January 1.</p>
+        <div id="timeline-chart" class="chart timeline-chart" aria-label="Daily resolution posts from December 21, 2014, to January 2, 2015"></div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>DATA: NEW YEAR RESOLUTIONS <span>·</span> SOURCE DATES: DEC 21, 2014 — JAN 2, 2015</p>
+      <p class="footer-credit">VIZ BY GAVIN CANO <span>·</span> #MAKEOVERMONDAY</p>
+    </footer>
+    <p id="load-status" class="load-status" role="status">Loading resolution data…</p>
+  </main>
+</body>
+</html>
