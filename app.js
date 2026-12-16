@@ -2,7 +2,7 @@
   'use strict';
 
   var NS = 'http://www.w3.org/2000/svg';
-  var DATA_URL = '../data/New_Year_Resolutions.csv';
+  var DATA_URL = 'New_Year_Resolutions.csv';
   var categoriesHost = document.getElementById('category-chart');
   var regionHost = document.getElementById('region-chart');
   var timelineHost = document.getElementById('timeline-chart');
